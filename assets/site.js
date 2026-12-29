@@ -20,15 +20,52 @@ const pages = [...main.children];
 const projectTitle = document.querySelector('#projects h2');
 const projectLink = document.querySelector('.section-title a');
 const homepageTitle = document.title;
+// The article holds the canonical URLs. Cards reuse those links without fetching
+// external services, so a sleeping demo never blocks the portfolio.
+const filters = document.querySelector('.filters');
+const cards = [...document.querySelectorAll('#projects .card')];
+for (const card of cards) {
+  const title = card.querySelector('h3 a');
+  const article = document.getElementById(title.hash.slice(1));
+  const actions = article.querySelector('.actions').cloneNode(true);
+  for (const anchor of actions.querySelectorAll('a')) {
+    anchor.setAttribute('aria-label', title.textContent + ' — ' + anchor.textContent.replace(' ↗', ''));
+    if (anchor.textContent === 'View source ↗') anchor.textContent = 'Source ↗';
+  }
+  if (article.querySelector('.access')?.textContent === 'Sign-in required') {
+    const note = document.createElement('span');
+    note.textContent = 'Sign-in required';
+    actions.append(note);
+  }
+  card.append(actions);
+}
+const filterRules = {
+  projects: () => true,
+  live: card => !!card.querySelector('.app'),
+  apis: card => !!card.querySelector('.api')
+};
+for (const item of filters.querySelectorAll('a')) {
+  item.textContent += ' (' + cards.filter(filterRules[item.hash.slice(1)]).length + ')';
+}
+
 function navigate(event) {
   const id = location.hash.slice(1);
   if (id === 'content' && event) return;
-  const page = pages.find(section => section.id === id) || pages[0];
+  const inProjects = Object.hasOwn(filterRules, id);
+  const page = pages.find(section => section.id === (inProjects ? 'projects' : id)) || pages[0];
   const home = page.id === 'home';
   for (const section of pages) {
     section.hidden = section !== page && !(home && ['projects', 'certifications'].includes(section.id));
   }
-  for (const card of document.querySelectorAll('.extra')) card.hidden = home;
+  filters.hidden = !inProjects;
+  document.querySelector('.startup').hidden = id !== 'live' && id !== 'apis';
+  for (const item of filters.querySelectorAll('a')) {
+    if (item.hash === '#' + id) item.setAttribute('aria-current', 'page');
+    else item.removeAttribute('aria-current');
+  }
+  for (const card of cards) {
+    card.hidden = inProjects ? !filterRules[id](card) : card.classList.contains('extra');
+  }
   projectTitle.textContent = home ? 'Selected projects' : 'All projects';
   projectLink.textContent = home ? 'All projects →' : '← Home';
   projectLink.href = home ? '#projects' : '#home';
@@ -38,7 +75,7 @@ function navigate(event) {
     else link.removeAttribute('aria-current');
   }
   document.title = home ? homepageTitle : page.querySelector('h1,h2').textContent.replace(/\.$/, '') + ' — Vedant Patil';
-  if (event) main.focus({preventScroll:true});
+  if (event && !filters.contains(document.activeElement)) main.focus({preventScroll:true});
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', navigate);

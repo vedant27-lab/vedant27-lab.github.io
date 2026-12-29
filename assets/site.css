@@ -109,17 +109,38 @@ time {color:var(--muted)}
 .section-title a {font-size:.84em;white-space:nowrap;font-weight:700}
 .grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(1.8 * var(--unit))}
 .card {
-  display:flex;flex-direction:column;align-items:flex-start;gap:.65em;padding:1.35em;
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.65em;padding:1.35em;
   border:1px solid var(--border);background:var(--bg);color:var(--ink);border-radius:12px;
   text-decoration:none;line-height:1.48;font-size:clamp(16px,1.21vw,18px);transition:border-color .18s;
 }
 .card:hover {border-color:var(--accent)}
 .card svg {width:1.85em;height:1.85em}
 .card p {color:var(--muted)}
-.card:hover h3 {text-decoration:underline}
-.card small {margin-top:auto;padding-top:.14em;display:flex;justify-content:space-between;gap:.25em;align-items:center;width:100%;color:var(--muted);font-size:.86em}
-.card small::after {content:'↗';color:var(--ink);font:700 1.15em Inter,sans-serif}
-.card:hover small::after {color:var(--accent)}
+.card h3 a {text-decoration:none}
+.card h3 a::after {content:"";position:absolute;inset:0;border-radius:12px}
+.card h3 a:hover,.card h3 a:focus-visible {text-decoration:underline}
+.card small {margin-top:auto;color:var(--muted);font-size:.85em}
+.filters,.actions {display:flex;flex-wrap:wrap;align-items:center;column-gap:1.1em}
+.startup {font-size:.88em;color:var(--muted);margin:-.3em 0 1.25em}
+.filters {margin:-.25rem 0 1.3rem;gap:.25rem 1.15rem;font-size:clamp(14px,1.15vw,17px)}
+.filters a,.actions a {position:relative;display:inline-flex;align-items:center;min-height:40px;text-decoration:none}
+.filters a,.actions .repo {color:var(--muted)}
+.filters a {border-bottom:2px solid transparent}
+.filters a[aria-current] {border-color:currentColor;color:var(--accent)}
+.filters a:hover,.actions a:hover {color:var(--accent);text-decoration:underline}
+.actions {font-weight:700;font-size:max(14px,.88em)}
+.actions .app {color:#7adab0}
+[data-theme=light] .actions .app {color:#116747}
+.actions .app::before {content:"";width:.5em;height:.5em;border-radius:50%;margin-right:.45em;background:currentColor}
+.actions span,.page .access {color:var(--muted);font-size:.91em;font-weight:400}
+.card .actions {width:100%;border-top:1px solid var(--pattern);margin-top:.25em;padding-top:.35em;margin-bottom:-.45em}
+.card .actions span {margin-left:auto;padding:.25em 0}
+.page .actions {margin:0 0 .9em}
+.page .access {margin-top:-.4em;margin-bottom:1.4em}
+@media(max-width:480px) {
+  .card .actions span {margin-left:0}
+  .filters {font-size:13px;column-gap:.85rem}
+}
 .evidence {color:inherit;font-weight:700;text-decoration:underline dotted var(--border)}
 .evidence:hover {color:var(--accent)}
 .credentials {border-top:1px solid var(--border);margin-top:2em;padding-top:1.55em}
