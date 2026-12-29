@@ -1,6 +1,6 @@
 # Vedant Patil
 
-[Visit the portfolio](https://vedant27-lab.github.io/) · [All projects](https://vedant27-lab.github.io/#projects) · [Live apps](https://vedant27-lab.github.io/#live) · [API docs](https://vedant27-lab.github.io/#apis) · [Résumé](https://vedant27-lab.github.io/resume.html)
+[Visit the portfolio](https://vedant27-lab.github.io/) · [Experience](https://vedant27-lab.github.io/#experience) · [All projects](https://vedant27-lab.github.io/#projects) · [Live apps](https://vedant27-lab.github.io/#live) · [API docs](https://vedant27-lab.github.io/#apis) · [Résumé](https://vedant27-lab.github.io/resume.html)
 
 A personal site about backend engineering and machine learning. Built with HTML, CSS, JavaScript, original SVG pixel art and local WOFF2 fonts. Dark mode is the default. The theme button remembers the visitor's choice in their browser.
 

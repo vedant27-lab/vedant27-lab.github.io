@@ -10,8 +10,8 @@
   <link rel="preload" href="assets/Inter_700Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="canonical" href="https://vedant27-lab.github.io/">
-  <link rel="stylesheet" href="assets/site.css?v=3">
-  <script src="assets/site.js?v=3" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=4">
+  <script src="assets/site.js?v=4" defer></script>
 </head>
 <body>
 <div class="grid-light" aria-hidden="true"></div>
@@ -37,6 +37,7 @@
     </header>
     <nav aria-label="Main">
       <a href="#home" aria-current="page"><svg aria-hidden="true"><use href="#house"/></svg>Home</a>
+      <a href="#experience"><svg aria-hidden="true"><use href="#briefcase"/></svg>Experience</a>
       <a href="#projects"><svg aria-hidden="true"><use href="#terminal"/></svg>Projects</a>
       <a href="#about"><svg aria-hidden="true"><use href="#person"/></svg>About</a>
       <a href="resume.html" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Resume ↗</a>
@@ -85,11 +86,11 @@
 </svg></button>
       </section>
       <section class="experience">
-        <h2>Experience</h2>
-        <ol>
-          <li><time datetime="2026-12">Dec 2026</time><span>Built a campaign budget allocator for <strong>HackerRank Orchestrate</strong>.</span></li>
-          <li><time datetime="2026-01">Jan 2026</time><span>Joined <a class="evidence" href="https://drive.google.com/file/d/10rc2LKHSAY0Crjf7beZyMg3SYeRR7GeJ/view?usp=sharing" title="Internship certificate">Javi Systems</a> as a network engineering intern.</span></li>
-          <li><time datetime="2025-07">Jul 2025</time><span>Started a deep learning internship at <strong>CyArt</strong>.</span></li>
+        <div class="section-title"><h2>Experience</h2><a href="#experience">Full timeline →</a></div>
+        <ol role="list">
+          <li><time datetime="2026-12">Dec 2026</time><span>Fixed a budget allocator that hit its <strong>200,000-step limit</strong> in <a class="evidence" href="#orchestrate">HackerRank Orchestrate</a>.</span></li>
+          <li><time datetime="2026-01">Jan 2026</time><span>Helped cut response time by <strong>about 23%</strong> as a network intern at <a class="evidence" href="https://drive.google.com/file/d/10rc2LKHSAY0Crjf7beZyMg3SYeRR7GeJ/view?usp=sharing" title="Internship certificate">Javi Systems</a>.</span></li>
+          <li><time datetime="2025-07">Jul 2025</time><span>Built a neural network from scratch in NumPy as a deep learning intern at <strong>CyArt</strong>.</span></li>
         </ol>
       </section>
     </div>
@@ -183,6 +184,79 @@
         <li><a href="https://drive.google.com/file/d/10rc2LKHSAY0Crjf7beZyMg3SYeRR7GeJ/view?usp=sharing"><span>Network Engineering Internship</span><small>Javi Systems · Mar 2026</small></a></li>
         <li><a href="https://drive.google.com/file/d/1fv1rXpAMLJYC9OKqfZ2MATr2aTgUJlpW/view?usp=sharing"><span>Bhartiya Antariksh Hackathon</span><small>Participation · 2025</small></a></li>
       </ul>
+    </section>
+    <section id="experience">
+      <h1>Experience<span>.</span></h1>
+      <div class="timeline-tabs" role="group" aria-label="Filter experience" hidden>
+        <button type="button" data-kind="all" aria-pressed="true">All</button>
+        <button type="button" data-kind="internship" aria-pressed="false">Internships</button>
+        <button type="button" data-kind="project" aria-pressed="false">Projects &amp; challenges</button>
+      </div>
+      <ol class="timeline" role="list">
+        <li data-kind="project">
+          <div class="when"><time datetime="2026-12">Dec 2026</time></div>
+          <svg aria-hidden="true"><use href="#chart"/></svg>
+          <div class="story">
+            <p class="byline">HackerRank Orchestrate <span>· Coding challenge</span></p>
+            <h2>Why was my allocator trying every cent?</h2>
+            <p>My first attempt at distributing an ad budget hit its <strong>200,000-step search limit</strong>. It was trying amounts the campaign could never spend. If a campaign buys ads in $5 increments, why check $4.99?</p>
+            <p>I changed the search to jump between valid amounts. I also fixed a separate calculation that went wrong when a spending limit was missing. <strong>All 58 tests passed</strong> in both environments.</p>
+            <a href="#orchestrate">How the allocator works →</a>
+          </div>
+        </li>
+        <li data-kind="project">
+          <div class="when"><time datetime="2026-04">Apr 2026</time></div>
+          <svg aria-hidden="true"><use href="#box"/></svg>
+          <div class="story">
+            <p class="byline">StockPilot <span>· Backend project</span></p>
+            <h2>One login, different permissions in each shop</h2>
+            <p>Someone can manage inventory for one shop and be a regular member of another. A single “admin” flag on their account would give them too much access.</p>
+            <p>I made the API look up the user’s role in the shop they’re working in. To add a product, they have to belong to that shop <strong>and</strong> be its owner or an admin. The server checks both before it saves anything.</p>
+            <a href="https://github.com/vedant27-lab/stockpilot/blob/main/lib/middleware/groupAuth.js">See the permission checks ↗</a>
+          </div>
+        </li>
+        <li data-kind="project">
+          <div class="when"><time datetime="2026-02">Feb 2026</time></div>
+          <svg aria-hidden="true"><use href="#art-pipeline"/></svg>
+          <div class="story">
+            <p class="byline">Loan Credit Approval System <span>· Backend project</span></p>
+            <h2>What happens if the same file runs twice?</h2>
+            <p>I needed to import <strong>over 10,000 records</strong> from customer and loan spreadsheets. A retry could duplicate someone’s loan history and change a credit decision.</p>
+            <p>I moved the import into a Celery background task and used each customer and loan ID to match existing records. Running it again updates the matching rows. Only new IDs create new rows.</p>
+            <a href="https://github.com/vedant27-lab/Credit_System/blob/master/customers/tasks.py">Read the import code ↗</a>
+          </div>
+        </li>
+        <li data-kind="internship">
+          <div class="when"><time datetime="2026-01">Jan</time> – <time datetime="2026-03">Mar 2026</time></div>
+          <svg aria-hidden="true"><use href="#briefcase"/></svg>
+          <div class="story">
+            <p class="byline">Javi Systems <span>· Network Engineering Intern, L1 · Pune</span></p>
+            <h2>Tracking down slow network responses</h2>
+            <p>When a system responds slowly, the delay alone tells you very little. Did the machine get an IP address? Could it resolve the hostname? Did traffic have a route to the destination?</p>
+            <p>I used monitoring data and Linux logs to narrow down network issues. I also configured DHCP, DNS, VLANs and routing. My work helped the team <strong>reduce system response time by about 23%</strong>.</p>
+            <a href="https://drive.google.com/file/d/10rc2LKHSAY0Crjf7beZyMg3SYeRR7GeJ/view?usp=sharing">View internship certificate ↗</a>
+          </div>
+        </li>
+        <li data-kind="internship">
+          <div class="when"><time datetime="2025-07">Jul 2025</time> – Present</div>
+          <svg aria-hidden="true"><use href="#terminal"/></svg>
+          <div class="story">
+            <p class="byline">CyArt <span>· Deep Learning Intern · Remote</span></p>
+            <h2>When my NumPy code won, and when it lost</h2>
+            <p>At CyArt, I built a neural network in NumPy, writing both the forward pass and backpropagation myself. A time series task gave me a chance to compare my own code with pandas on <strong>one million values</strong>.</p>
+            <p>I used cumulative sums to avoid adding up the same numbers for each new window. That beat pandas on rolling statistics. For an exponentially weighted average, I looped through the values in Python. This time, pandas was much faster.</p>
+            <table>
+              <caption>One benchmark run, rounded to milliseconds</caption>
+              <thead><tr><th scope="col">Calculation</th><th scope="col">My code</th><th scope="col">pandas</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Rolling mean and variance</th><td><strong>51 ms</strong></td><td>94 ms</td></tr>
+                <tr><th scope="row">Exponentially weighted average</th><td>376 ms</td><td><strong>14 ms</strong></td></tr>
+              </tbody>
+            </table>
+            <a href="https://github.com/vedant27-lab/Week2Task/tree/master/Task3">Explore the benchmark ↗</a>
+          </div>
+        </li>
+      </ol>
     </section>
     <section id="about" class="page">
       <h1>About me<span>.</span></h1>
@@ -361,6 +435,13 @@
     <path fill="#83c1b0" d="M6 8h17v12h-3v3l-4-3H6z"/>
     <path fill="#a7baff" stroke="#1e1e2a" d="M1 2h18v13H8l-4 4v-4H1z"/>
     <path fill="#252441" d="M4 8h2v2H4zm5 0h2v2H9zm5 0h2v2h-2z"/>
+  </symbol>
+  <symbol id="briefcase" viewBox="0 0 20 20">
+    <path fill="#9a603b" d="M6 6V3h1V2h6v1h1v3h-2V4H8v2zM1 6h18v11h-1v1H2v-1H1z"/>
+    <path fill="#cd8144" d="M2 11h16v5H2z"/>
+    <path fill="#f1ad64" d="M1 6h1V5h16v1h1v4h-2v1H3v-1H1z"/>
+    <path fill="#ffdc96" d="M2 5h16v1H2zM9 10h2v3H9z"/>
+    <path fill="#76482e" d="M4 6h2v11H4zm10 0h2v11h-2z"/>
   </symbol>
   <symbol id="house" viewBox="0 0 20 20">
     <path fill="#ffdda1" d="M3 10l7-7 7 7v9h-5v-6H8v6H3z"/>

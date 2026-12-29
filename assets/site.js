@@ -18,7 +18,7 @@ theme.addEventListener('click', () => {
 const main = document.querySelector('main');
 const pages = [...main.children];
 const projectTitle = document.querySelector('#projects h2');
-const projectLink = document.querySelector('.section-title a');
+const projectLink = document.querySelector('#projects .section-title a');
 const homepageTitle = document.title;
 // The article holds the canonical URLs. Cards reuse those links without fetching
 // external services, so a sleeping demo never blocks the portfolio.
@@ -46,6 +46,21 @@ const filterRules = {
 };
 for (const item of filters.querySelectorAll('a')) {
   item.textContent += ' (' + cards.filter(filterRules[item.hash.slice(1)]).length + ')';
+}
+
+const timelineTabs = document.querySelector('.timeline-tabs');
+const milestones = document.querySelectorAll('.timeline li');
+timelineTabs.hidden = false;
+for (const tab of timelineTabs.querySelectorAll('button')) {
+  tab.addEventListener('click', () => {
+    for (const button of timelineTabs.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', button === tab);
+    }
+    const kind = tab.dataset.kind;
+    for (const milestone of milestones) {
+      milestone.hidden = kind !== 'all' && milestone.dataset.kind !== kind;
+    }
+  });
 }
 
 function navigate(event) {

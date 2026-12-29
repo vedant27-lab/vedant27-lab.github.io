@@ -97,13 +97,63 @@ h3 {font-size:clamp(18px,1.48vw,23px);color:var(--accent);letter-spacing:-.028em
 .intro a,.page a {font-weight:700}
 .experience,#home+#projects {border-top:1px solid var(--border);padding-top:calc(1.8 * var(--unit))}
 .experience {padding-bottom:calc(2.65 * var(--unit))}
-.experience ol {list-style:none;padding:0;margin-top:.96em;display:grid;gap:.54em}
-.experience li {display:grid;grid-template-columns:7em 1fr;align-items:baseline}
-time {font-family:var(--mono);font-size:.91em}
+/* A compact timeline on the home page and the full stories on Experience. */
+.experience ol {list-style:none;padding:0}
+.experience li {display:grid;grid-template-columns:6.3em 1fr;align-items:baseline}
+.experience li:not(:last-child) {padding-bottom:.85em}
+.experience time,.when {font: .84em/1.45 var(--mono);color:var(--muted)}
 small {letter-spacing:.005em}
-time {color:var(--muted)}
-.experience li span {display:block;position:relative;padding-left:1.88em}
-.experience li span::before {content:"";position:absolute;top:.56em;left:0;width:.4em;height:.4em;background:var(--accent);border-radius:50%}
+.experience li span {position:relative;padding-left:1.55em}
+.experience li span::before,.experience li:not(:last-child) span::after {
+  content:"";position:absolute;top:.72em;left:.32em;transform:translateX(-50%);background:var(--border);width:2px;height:calc(100% + .85em)
+}
+.experience li span::before {margin-top:-.24em;height:.5em;width:.5em;border-radius:50%;background:var(--accent);box-shadow:0 0 0 .2em var(--bg);z-index:1}
+#experience {max-width:52em}
+#experience h1 {font-size:2.4em}
+.timeline-tabs {display:flex;gap:1.4em;flex-wrap:wrap;border-bottom:1px solid var(--border);margin:1.3em 0 2.2em;font-size:clamp(14px,1.12vw,17px)}
+.timeline-tabs button {font:inherit;color:var(--muted);min-height:44px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.timeline-tabs button:hover,.timeline-tabs button[aria-pressed=true] {color:var(--accent)}
+.timeline-tabs button[aria-pressed=true] {border-color:currentColor}
+.timeline {list-style:none;padding:0;--date:9.6em;--icon:1.65em;--gap:1.1em}
+.timeline li {position:relative;display:grid;grid-template-columns:var(--date) var(--icon) 1fr;column-gap:var(--gap);align-items:start}
+.timeline li:has(~ li:not([hidden])) {padding-bottom:2.6em}
+.timeline li:has(~ li:not([hidden]))::before {
+  content:"";position:absolute;top:var(--icon);bottom:0;width:2px;background:var(--border);
+  left:calc(var(--date) + var(--gap) + var(--icon) / 2 - 1px)
+}
+.timeline svg {width:var(--icon);height:var(--icon);position:relative;background:var(--bg);box-shadow:0 0 0 .36em var(--bg);shape-rendering:crispEdges}
+.when {padding-top:.26em;text-align:right;white-space:nowrap}
+.story {min-width:0;max-width:62ch;line-height:1.6;color:var(--muted)}
+.story .byline {font-size:max(14px,.84em);font-weight:700;color:var(--accent);padding-top:.14em}
+.byline span {color:var(--muted);font-weight:400}
+.story h2,.story strong {color:var(--ink)}
+.story h2 {margin:.4em 0 .5em;font-size:1.4em;line-height:1.24;text-wrap:balance}
+.story p+p {margin-top:.72em}
+.story a {display:inline-block;padding-top:.85em;font-size:max(14px,.85em);font-weight:700}
+.story table {border-collapse:collapse;width:100%;margin-top:1em;font-size:max(13px,.85em);font-variant-numeric:tabular-nums}
+.story caption {text-align:left;caption-side:bottom;margin:.5em 0;font-size:.9em}
+.story th,.story td {padding:.5em 0;text-align:left;border-bottom:1px solid var(--border)}
+.story tbody th {font-weight:400}
+.story td,.story th+th {padding-left:.7em;text-align:right;white-space:nowrap}
+.story table strong {color:var(--accent)}
+@media(max-width:1100px) {
+  .timeline {--date:0px;--gap:1em}
+  .timeline li {grid-template-columns:var(--icon) 1fr}
+  .timeline li:has(~ li:not([hidden]))::before {left:calc(var(--icon) / 2 - 1px)}
+  .timeline svg {grid-area:1/1/3/2}
+  .when {text-align:left;margin-bottom:.4em}
+}
+@media(max-width:640px) {
+  #experience h1 {font-size:2em}
+  .timeline {--icon:1.35em;--gap:.8em}
+  .timeline-tabs {gap:.9em;margin:1em 0 1.65em;font-size:clamp(12px,3.5vw,15px)}
+  .story h2 {font-size:1.32em}
+  .when {padding-top:0}
+  .experience li {display:block;position:relative;padding-left:1.45em}
+  .experience li span {display:block;padding:0;margin-top:.18em;position:static}
+  .experience li span::before,.experience li:not(:last-child) span::after {top:.77em}
+  .experience li:not(:last-child) span::after {height:100%}
+}
 #home[hidden]+#projects {border:none;padding-top:0}
 .section-title {display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:1.05em}
 .section-title a {font-size:.84em;white-space:nowrap;font-weight:700}
@@ -162,8 +212,6 @@ time {color:var(--muted)}
 @media (max-width:1050px) {
   .intro {grid-template-columns:1fr 26%}
   .intro p {margin-top:.5em}
-  .experience li {grid-template-columns:6em 1fr}
-  .experience li span {padding-left:1.3em}
   .card {padding:1em}
 }
 @media (max-width:850px) {
@@ -182,7 +230,6 @@ time {color:var(--muted)}
   .intro .computer {align-self:center}
   .experience,#home+#projects {padding-block:1.5rem}
   #home+#projects {padding-bottom:0}
-  .experience ol {gap:.8em}
   .page h1 {font-size:2em}
 }
 @media (max-width:640px) {
@@ -199,11 +246,12 @@ time {color:var(--muted)}
   .section-title {flex-wrap:wrap}
   h2 {font-size:clamp(21px,5.5vw,26px)}
   .section-title a {font-size:clamp(12px,3.3vw,16px)}
-  .experience li {grid-template-columns:1fr;gap:.18em}
-  .experience time {font-size:.84em;padding-left:1.5em}
-  .experience li span::before {top:-.99em}
   .card {padding:1.2em}
   .card h3 {font-size:1.15em}
   nav a {flex-direction:column;justify-content:center}
   .page {margin-bottom:0}
+}
+@media(max-width:360px) {
+  nav {font-size:12px;padding-inline:3vw}
+  .timeline-tabs {column-gap:.8em}
 }
