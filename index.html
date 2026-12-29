@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vedant Patil — Backend systems &amp; machine learning</title>
+  <meta name="description" content="Vedant Patil is a computer engineering student in Pune building backend systems and AI tools. Explore StockPilot, WorkBridge and other projects.">
+  <meta name="theme-color" content="#15151d">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="preload" href="assets/Montserrat_700Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="canonical" href="https://vedant27-lab.github.io/">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+  <aside>
+    <header>
+      <a href="#home" class="brand"><img src="assets/icon.svg" width="36" height="36" alt="">Vedant Patil</a>
+      <button id="theme" hidden type="button" aria-label="Switch to light mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <g class="sun"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></g>
+          <path class="moon" d="M21 14A9.4 9.4 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/>
+        </svg>
+      </button>
+      <p>Pune, India</p>
+    </header>
+    <nav aria-label="Main">
+      <a href="#home" aria-current="page"><svg aria-hidden="true"><use href="#house"/></svg>Home</a>
+      <a href="#projects"><svg aria-hidden="true"><use href="#terminal"/></svg>Projects</a>
+      <a href="#about"><svg aria-hidden="true"><use href="#person"/></svg>About</a>
+      <a href="resume.html" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Resume ↗</a>
+    </nav>
+    <footer aria-label="Contact">
+      <a href="https://github.com/vedant27-lab"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.2.8-.6v-2.2c-3.4.7-4.1-1.4-4.1-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.8 1.4 3.5 1 .1-.7.4-1.2.8-1.5-2.7-.3-5.5-1.3-5.5-6a4.6 4.6 0 0 1 1.2-3.2c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6.1 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 3 .1 3.3a4.6 4.6 0 0 1 1.2 3.2c0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A12 12 0 0 0 12 0Z"/></svg>GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/vedant27-lab/"><span class="linkedin">in</span>LinkedIn ↗</a>
+      <a href="mailto:vedantmpatil27@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect y="3" width="24" height="18" rx="2" fill="#ffe2ae"/><path fill="none" stroke="#251e1b" stroke-width="2" d="m2 6 10 7 10-7"/></svg>Email ↗</a>
+      <a href="https://huggingface.co/ved27-lab"><span aria-hidden="true">🤗</span>Hugging Face ↗</a>
+    </footer>
+  </aside>
+  <main id="content" tabindex="-1">
+    <div id="home">
+      <section class="intro">
+        <div>
+          <h1>Hey, I’m Vedant<span>!</span></h1>
+          <p>I’m a computer engineering student in Pune. I build backend systems and experiment with machine learning.</p>
+          <a href="mailto:vedantmpatil27@gmail.com">Get in touch ↗</a>
+        </div>
+        <img src="assets/computer.svg" alt="Smiling pixel-art computer beside a potted plant" width="300" height="180">
+      </section>
+      <section class="experience">
+        <h2>Experience</h2>
+        <ol>
+          <li><time datetime="2026-12">Dec 2026</time><span>Built a campaign budget allocator for <strong>HackerRank Orchestrate</strong>.</span></li>
+          <li><time datetime="2026-01">Jan 2026</time><span>Joined <strong>Javi Systems</strong> as a network engineering intern.</span></li>
+          <li><time datetime="2025-07">Jul 2025</time><span>Started a deep learning internship at <strong>CyArt</strong>.</span></li>
+        </ol>
+      </section>
+    </div>
+    <section id="projects">
+      <div class="section-title"><h2>Selected projects</h2><a href="#projects">All projects →</a></div>
+      <div class="grid">
+        <a class="card" href="#orchestrate">
+          <svg aria-hidden="true"><use href="#chart"/></svg>
+          <h3>HackerRank Orchestrate</h3>
+          <p>Allocates ad budgets using campaign data and spending limits.</p>
+          <small>Python · SQLite · CUDA</small>
+        </a>
+        <a class="card" href="#stockpilot">
+          <svg aria-hidden="true"><use href="#box"/></svg>
+          <h3>StockPilot</h3>
+          <p>Tracks inventory for multiple businesses with role-based access.</p>
+          <small>Node.js · MongoDB · Redis</small>
+        </a>
+        <a class="card extra" href="#workbridge">
+          <svg aria-hidden="true"><use href="#person"/></svg>
+          <h3>WorkBridge</h3>
+          <p>Checks worker profiles for missing information and possible duplicates.</p>
+          <small>Python · FastAPI · Groq</small>
+        </a>
+        <a class="card extra" href="#credit">
+          <svg aria-hidden="true"><use href="#paper"/></svg>
+          <h3>Loan Credit Approval</h3>
+          <p>Checks loan applications against lending rules and processes records in the background.</p>
+          <small>Django · PostgreSQL · Celery</small>
+        </a>
+      </div>
+    </section>
+    <section id="about" class="page">
+      <h1>About me<span>.</span></h1>
+      <p>I’m Vedant, a final-year computer engineering student at Savitribai Phule Pune University. I spend most of my time building APIs, testing machine learning models and figuring out why programs slow down.</p>
+      <h2>How I work</h2>
+      <p>One of my favorite bugs came from a budget allocator. It kept hitting a search limit because it tried every cent, even when a campaign could only spend in fixed increments. Skipping those impossible amounts made the problem much smaller.</p>
+      <p>I like that kind of work. Start with a measurement, find the assumption that caused it and write a test to catch it next time.</p>
+      <h2>What I’m exploring</h2>
+      <p>I’m working on <a href="#workbridge">WorkBridge</a> and learning how to turn information from documents into profiles that people can review and correct.</p>
+      <a href="mailto:vedantmpatil27@gmail.com">Get in touch ↗</a>
+    </section>
+    <article id="orchestrate" class="page">
+      <a href="#projects">← All projects</a>
+      <h1>HackerRank Orchestrate<span>.</span></h1>
+      <p>Which campaign should get the next dollar? My allocator uses only the evidence available at the decision time. When no ad qualifies, it can leave the money unspent.</p>
+      <h2>Keeping the numbers reliable</h2>
+      <p>I used a language model to interpret campaign briefs. Python enforced the spending rules and computed allocations using integer cents. SQLite queries filtered out reports that arrived too late.</p>
+      <h2>What I measured</h2>
+      <p>My first search hit its 200,000-step limit. Skipping amounts that violated fixed spending increments removed unnecessary work. After fixing a missing budget limit, all 58 automated tests passed in both test environments.</p>
+      <p>The CUDA text extraction benchmark took 4.01 seconds at the median and used 2.6 GiB of peak GPU memory.</p>
+      <a href="https://github.com/interviewstreet/hackerrank-orchestrate-december26">Challenge repository ↗</a>
+    </article>
+    <article id="stockpilot" class="page">
+      <a href="#projects">← All projects</a>
+      <h1>StockPilot<span>.</span></h1>
+      <p>StockPilot helps multiple businesses track their inventory in the same application. Each user’s role determines what they can do within their business.</p>
+      <h2>Behind the API</h2>
+      <p>I used Node.js, Express and MongoDB for inventory data, added Redis caching and limited request rates. I wrote unit and integration tests with pytest and ran them in GitHub Actions before deployment.</p>
+      <a href="https://github.com/vedant27-lab/stockpilot">View source ↗</a>
+    </article>
+    <article id="workbridge" class="page">
+      <a href="#projects">← All projects</a>
+      <h1>WorkBridge<span>.</span></h1>
+      <p>WorkBridge helps people turn documents into worker profiles. I’m building the Python service that checks profile quality and suggests potential duplicates.</p>
+      <h2>From document to suggestion</h2>
+      <p>The FastAPI service extracts embedded PDF text. With a hosted model configured, it can also suggest profile fields for review. Basic profile checks work independently of the model.</p>
+      <a href="https://github.com/vedant27-lab/WorkBridge_1">View source ↗</a>
+    </article>
+    <article id="credit" class="page">
+      <a href="#projects">← All projects</a>
+      <h1>Loan Credit Approval<span>.</span></h1>
+      <p>I built a Django REST API that evaluates loan applications against lending rules and handles invalid inputs and edge cases.</p>
+      <h2>Processing records in batches</h2>
+      <p>Celery and Redis handled more than 10,000 records asynchronously. Optimizing the PostgreSQL queries improved query performance by about 35% in my tests.</p>
+      <a href="https://github.com/vedant27-lab/Credit_System">View source ↗</a>
+    </article>
+  </main>
+</div>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="house" viewBox="0 0 20 20">
+    <path fill="#ffdda1" d="M3 10l7-7 7 7v9h-5v-6H8v6H3z"/>
+    <path fill="#99542e" d="M3 10l7-7 7 7v3l-7-7-7 7z"/>
+    <path fill="#ee915d" d="M1 9h2V7h2V5h2V3h2V1h2v2h2v2h2V3h2v6h2v2h-3V9h-2V7h-2V5H8v2H6v2H4v2H1z"/>
+  </symbol>
+  <symbol id="terminal" viewBox="0 0 20 20">
+    <path fill="#998d80" d="M1 3h18v15H1z"/><path fill="#e4dbbe" d="M1 3h17v1H2v12H1z"/>
+    <path fill="#23242a" d="M2 4h16v12H2z"/><path fill="none" stroke="#95e54f" d="M4 7l3 3-3 3m5 0h5"/>
+  </symbol>
+  <symbol id="person" viewBox="0 0 20 20">
+    <path fill="#3571ab" d="M2 19v-3h2v-2h12v2h2v3z"/><path fill="#eda664" d="M8 12h4v4H8z"/>
+    <path fill="#ffc788" d="M5 5h10v3h2v3h-2v2h-2v1H7v-1H5v-2H3V8h2z"/>
+    <path fill="#56331e" d="M3 8V4h2V2h3V1h7v2h2v5h-3V5h-3v1H6v2z"/>
+    <path fill="#231915" d="M7 8h1v2H7zm5 0h1v2h-1zM9 12h2v1H9z"/>
+  </symbol>
+  <symbol id="paper" viewBox="0 0 20 20">
+    <path fill="#fbe1ad" d="M3 1h10l4 4v14H3z"/><path fill="#bd9166" d="M13 1v5h4V5z"/>
+    <path stroke="#322a27" d="M6 6h6m-6 3h9m-9 3h9m-9 3h6"/>
+  </symbol>
+  <symbol id="chart" viewBox="0 0 24 24">
+    <path fill="#ee814b" stroke="#100c13" stroke-width="1.2" d="M1 14h6v8H1zm8-6h6v14H9zm8-6h6v20h-6z"/>
+    <path fill="#ffb660" d="M2 15h3v5H2zm8-6h3v11h-3zm8-6h3v17h-3z"/>
+  </symbol>
+  <symbol id="box" viewBox="0 0 24 24">
+    <g stroke="#241b16" stroke-linejoin="round" stroke-width="1.1">
+      <path fill="#d28d44" d="M1 6l11-5 11 5v12l-11 5-11-5z"/>
+      <path fill="#f4b358" d="M1 6l11 5v12L1 18z"/>
+      <path fill="#ffd082" d="M1 6l11-5 11 5-11 5z"/>
+      <path fill="#f3aa55" d="M5 8l11-5 3 1L8 9v4l-3-1zM18 18l3-1"/>
+    </g>
+  </symbol>
+</svg>
+</body>
+</html>
