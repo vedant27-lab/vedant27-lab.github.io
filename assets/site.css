@@ -97,17 +97,49 @@ h3 {font-size:clamp(18px,1.48vw,23px);color:var(--accent);letter-spacing:-.028em
 .intro a,.page a {font-weight:700}
 .experience,#home+#projects {border-top:1px solid var(--border);padding-top:calc(1.8 * var(--unit))}
 .experience {padding-bottom:calc(2.65 * var(--unit))}
-/* A compact timeline on the home page and the full stories on Experience. */
+/* The rail grows with the open rows, even when a title wraps on mobile. */
+.experience {--rail:10.2em;--indent:1.4em;--node:1.35em}
+.experience .section-title {margin-bottom:.35em}
+#toggle-internships {font:700 max(14px,.8em) Inter,Arial,sans-serif;color:var(--accent);min-height:44px}
+#toggle-internships:hover {text-decoration:underline;text-underline-offset:.2em}
 .experience ol {list-style:none;padding:0}
-.experience li {display:grid;grid-template-columns:6.3em 1fr;align-items:baseline}
-.experience li:not(:last-child) {padding-bottom:.85em}
-.experience time,.when {font: .84em/1.45 var(--mono);color:var(--muted)}
-small {letter-spacing:.005em}
-.experience li span {position:relative;padding-left:1.55em}
-.experience li span::before,.experience li:not(:last-child) span::after {
-  content:"";position:absolute;top:.72em;left:.32em;transform:translateX(-50%);background:var(--border);width:2px;height:calc(100% + .85em)
+.experience li {position:relative}
+.experience li:not(:last-child)::before,.internship::before {
+  content:"";position:absolute;left:var(--rail);top:var(--node);transform:translate(-50%,-50%);pointer-events:none
 }
-.experience li span::before {margin-top:-.24em;height:.5em;width:.5em;border-radius:50%;background:var(--accent);box-shadow:0 0 0 .2em var(--bg);z-index:1}
+.experience li:not(:last-child)::before {width:2px;height:100%;background:var(--border);transform:translateX(-50%)}
+.internship {
+  display:grid;position:relative;grid-template-columns:calc(var(--rail) + var(--indent)) 1fr 1.5em;
+  align-items:center;text-align:left;font:inherit;width:100%;min-height:2.7em;padding:.6em 0
+}
+.internship::before {width:.5em;height:.5em;border-radius:50%;background:var(--accent);box-shadow:0 0 0 .2em var(--bg)}
+.internship::after {
+  content:"";justify-self:center;width:.42em;height:.42em;border:solid currentColor;
+  border-width:0 2px 2px 0;transform:translateY(-.12em) rotate(45deg)
+}
+.internship[aria-expanded=true]::after {transform:translateY(.12em) rotate(225deg)}
+.internship[aria-expanded=true],.internship:focus-visible {color:var(--accent)}
+.dates,.when {font:.84em/1.45 var(--mono);color:var(--muted)}
+.position span {font-size:.92em;color:var(--muted)}
+.position span::before {content:"·";margin:0 .35em 0 .15em}
+.internship-panel {display:grid;grid-template-rows:0fr;opacity:0;margin-left:calc(var(--rail) + var(--indent))}
+.internship-panel > div {overflow:hidden;min-height:0;max-width:65ch;color:var(--muted);font-size:max(15px,.9em);line-height:1.6}
+.internship-panel p+p {margin-top:.55em}
+.internship-panel strong {color:var(--ink)}
+.internship-panel a {display:inline-block;margin:.6em 0 1em;font-weight:700;font-size:max(14px,.92em)}
+.internship[aria-expanded=true] + .internship-panel {grid-template-rows:1fr;opacity:1}
+@media(prefers-reduced-motion:no-preference) {
+  .internship-panel {transition:grid-template-rows .28s ease,opacity .2s ease}
+  .internship::after {transition:transform .24s ease}
+}
+@media(max-width:750px),(min-width:851px) and (max-width:1030px) {
+  .experience {--rail:.32em;--indent:1.1em;--node:1.23em}
+  .internship {grid-template-columns:1fr 1.5em;padding-left:calc(var(--rail) + var(--indent));row-gap:.14em}
+  .internship::after {grid-area:1/2/3/3}
+  .position span {display:block}
+  .position span::before {content:none}
+}
+small {letter-spacing:.005em}
 #experience {max-width:52em}
 #experience h1 {font-size:2.4em}
 .timeline-tabs {display:flex;gap:1.4em;flex-wrap:wrap;border-bottom:1px solid var(--border);margin:1.3em 0 2.2em;font-size:clamp(14px,1.12vw,17px)}
@@ -149,10 +181,6 @@ small {letter-spacing:.005em}
   .timeline-tabs {gap:.9em;margin:1em 0 1.65em;font-size:clamp(12px,3.5vw,15px)}
   .story h2 {font-size:1.32em}
   .when {padding-top:0}
-  .experience li {display:block;position:relative;padding-left:1.45em}
-  .experience li span {display:block;padding:0;margin-top:.18em;position:static}
-  .experience li span::before,.experience li:not(:last-child) span::after {top:.77em}
-  .experience li:not(:last-child) span::after {height:100%}
 }
 #home[hidden]+#projects {border:none;padding-top:0}
 .section-title {display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:1.05em}
@@ -191,8 +219,6 @@ small {letter-spacing:.005em}
   .card .actions span {margin-left:0}
   .filters {font-size:13px;column-gap:.85rem}
 }
-.evidence {color:inherit;font-weight:700;text-decoration:underline dotted var(--border)}
-.evidence:hover {color:var(--accent)}
 .credentials {border-top:1px solid var(--border);margin-top:2em;padding-top:1.55em}
 .credentials ul {margin:.9em 0 0;list-style:none;padding:0}
 .credentials li+li {border-top:1px solid var(--pattern)}

@@ -10,8 +10,8 @@
   <link rel="preload" href="assets/Inter_700Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="canonical" href="https://vedant27-lab.github.io/">
-  <link rel="stylesheet" href="assets/site.css?v=4">
-  <script src="assets/site.js?v=4" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=5">
+  <script src="assets/site.js?v=5" defer></script>
 </head>
 <body>
 <div class="grid-light" aria-hidden="true"></div>
@@ -85,12 +85,38 @@
   <path fill="#9d512d" d="M5 36h12v3H5zm2 4h8v5H7z"/><path fill="#e28651" d="M5 36h10v2H5zm3 4h5v4H8z"/>
 </svg></button>
       </section>
-      <section class="experience">
-        <div class="section-title"><h2>Experience</h2><a href="#experience">Full timeline →</a></div>
+      <section class="experience" aria-labelledby="internships-title">
+        <div class="section-title">
+          <h2 id="internships-title">Experience</h2>
+          <button type="button" id="toggle-internships" aria-controls="javi-story cyart-story" hidden>Expand all</button>
+        </div>
         <ol role="list">
-          <li><time datetime="2026-12">Dec 2026</time><span>Fixed a budget allocator that hit its <strong>200,000-step limit</strong> in <a class="evidence" href="#orchestrate">HackerRank Orchestrate</a>.</span></li>
-          <li><time datetime="2026-01">Jan 2026</time><span>Helped cut response time by <strong>about 23%</strong> as a network intern at <a class="evidence" href="https://drive.google.com/file/d/10rc2LKHSAY0Crjf7beZyMg3SYeRR7GeJ/view?usp=sharing" title="Internship certificate">Javi Systems</a>.</span></li>
-          <li><time datetime="2025-07">Jul 2025</time><span>Built a neural network from scratch in NumPy as a deep learning intern at <strong>CyArt</strong>.</span></li>
+          <li>
+            <button type="button" class="internship" aria-expanded="false" aria-controls="javi-story">
+              <span class="dates"><time datetime="2026-01">Jan</time> – <time datetime="2026-03">Mar 2026</time></span>
+              <span class="position"><strong>Javi Systems</strong> <span>Network Engineering Intern, L1</span></span>
+            </button>
+            <div class="internship-panel" id="javi-story" inert>
+              <div>
+                <p>I configured DNS, DHCP, VLANs and routing on Linux systems in Pune.</p>
+                <p>To trace slow responses, I compared network monitoring data with Linux logs. My troubleshooting helped the team <strong>cut response time by about 23%</strong>.</p>
+                <a href="https://drive.google.com/file/d/10rc2LKHSAY0Crjf7beZyMg3SYeRR7GeJ/view?usp=sharing">View internship certificate ↗</a>
+              </div>
+            </div>
+          </li>
+          <li>
+            <button type="button" class="internship" aria-expanded="false" aria-controls="cyart-story">
+              <span class="dates"><time datetime="2025-07">Jul 2025</time> – Present</span>
+              <span class="position"><strong>CyArt</strong> <span>Deep Learning Intern</span></span>
+            </button>
+            <div class="internship-panel" id="cyart-story" inert>
+              <div>
+                <p>I built a neural network from scratch in NumPy, including the code that adjusts its weights as it learns.</p>
+                <p>I also tested my code on <strong>one million values</strong>. In one run, NumPy’s cumulative sums helped me calculate rolling statistics in 51 ms. The same task took pandas 94 ms.</p>
+                <a href="https://github.com/vedant27-lab/Week2Task/tree/master/Task3">Explore the benchmark ↗</a>
+              </div>
+            </div>
+          </li>
         </ol>
       </section>
     </div>

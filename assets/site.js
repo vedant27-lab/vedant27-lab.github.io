@@ -48,6 +48,30 @@ for (const item of filters.querySelectorAll('a')) {
   item.textContent += ' (' + cards.filter(filterRules[item.hash.slice(1)]).length + ')';
 }
 
+// Keep the home timeline independent of the full Experience page and its filters.
+const internships = [...document.querySelectorAll('.internship')];
+const toggleInternships = document.querySelector('#toggle-internships');
+const isExpanded = row => row.getAttribute('aria-expanded') === 'true';
+function expandInternship(row, open) {
+  row.setAttribute('aria-expanded', open);
+  row.nextElementSibling.inert = !open;
+}
+function updateTimelineLabel() {
+  toggleInternships.textContent = internships.every(isExpanded) ? 'Collapse all' : 'Expand all';
+}
+for (const row of internships) {
+  row.addEventListener('click', () => {
+    expandInternship(row, !isExpanded(row));
+    updateTimelineLabel();
+  });
+}
+toggleInternships.hidden = false;
+toggleInternships.addEventListener('click', () => {
+  const open = !internships.every(isExpanded);
+  for (const row of internships) expandInternship(row, open);
+  updateTimelineLabel();
+});
+
 const timelineTabs = document.querySelector('.timeline-tabs');
 const milestones = document.querySelectorAll('.timeline li');
 timelineTabs.hidden = false;
