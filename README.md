@@ -16,10 +16,10 @@ Open [localhost:8000](http://localhost:8000). No package installation or build s
 
 ## Update the site
 
-- Edit the introduction, experience, projects and contact links in `index.html`.
+- Edit the introduction, experience, projects, credentials and contact links in `index.html`.
 - Update the printable résumé in `resume.html`.
 - Change the colors and responsive layout in `assets/site.css`.
-- Navigation and theme switching live in `assets/site.js`. Each project card links to an article by ID so a refresh works on static hosting.
+- Navigation, theme switching and pointer interactions live in `assets/site.js`. Each project card links to an article by ID so a refresh works on static hosting.
 - GitHub Pages serves the root of the default branch. For another static host, publish the same root directory without a build command and update the canonical URL.
 
-DM Sans, DM Mono and Montserrat are distributed under the SIL Open Font License. Their license files are included in `assets/`.
+Inter is distributed under the SIL Open Font License. Its license is included in `assets/`.
